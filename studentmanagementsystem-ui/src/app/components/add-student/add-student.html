@@ -1,0 +1,48 @@
+<div class="container mt-5">
+
+  <div class="card p-4 col-md-6 mx-auto">
+
+   <h2 class="text-center mb-4">
+
+  {{ isEdit ? 'Edit Student' : 'Add Student' }}
+
+</h2>
+
+    <input
+      class="form-control mb-3"
+      placeholder="Name"
+      [(ngModel)]="student.name">
+
+    <input
+      class="form-control mb-3"
+      placeholder="Email"
+      [(ngModel)]="student.email">
+
+    <input
+      type="number"
+      class="form-control mb-3"
+      placeholder="Age"
+      [(ngModel)]="student.age">
+
+    <input
+      class="form-control mb-3"
+      placeholder="Course"
+      [(ngModel)]="student.course">
+
+    <input
+      type="date"
+      class="form-control mb-3"
+      [(ngModel)]="student.createdDate">
+
+    <button
+    class="btn btn-success w-100"
+    (click)="saveStudent()">
+
+    {{ isEdit ? 'Update Student' : 'Save Student' }}
+
+  </button>
+
+    
+  </div>
+
+</div>

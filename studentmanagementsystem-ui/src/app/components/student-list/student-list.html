@@ -1,0 +1,134 @@
+<div class="container mt-5">
+
+  <div class="card p-4">
+
+    <div class="d-flex justify-content-between mb-3">
+
+    <h2>
+
+      Student Listing Page
+
+   </h2>
+
+   <h3>{{students.length}}</h3>
+
+  <button
+    class="btn btn-primary"
+    routerLink="/add-student">
+    Add Student
+  </button>
+
+</div>
+
+    <table class="table table-bordered table-hover">
+
+      <thead class="table-dark">
+
+        <tr>
+
+          <th>ID</th>
+
+          <th>Name</th>
+
+          <th>Email</th>
+
+          <th>Age</th>
+
+          <th>Course</th>
+
+          <th>Created Date</th>
+
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <!-- <tbody>
+
+        <tr *ngFor="let item of students">
+
+          <td>{{ item.id }}</td>
+
+          <td>{{ item.name }}</td>
+
+          <td>{{ item.email }}</td>
+
+          <td>{{ item.age }}</td>
+
+          <td>{{ item.course }}</td>
+
+          <td>{{ item.createdDate }}</td>
+
+          <td>
+
+            <button
+              class="btn btn-warning btn-sm me-2">
+              Edit
+            </button>
+
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteStudent(item.id)">
+
+              Delete
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody> -->
+
+        <tbody>
+
+    <tr *ngFor="let item of students">
+
+      <td>{{item.id}}</td>
+
+      <td>{{item.name}}</td>
+
+      <td>{{item.email}}</td>
+
+      <td>{{item.age}}</td>
+
+      <td>{{item.course}}</td>
+
+      <td>{{item.createdDate}}</td>
+
+      <td>
+
+            <button             
+              class="btn btn-warning btn-sm me-2"
+              [routerLink]="['/edit-student', item.id]">
+              Edit
+            </button>
+
+            
+
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="deleteStudent(item.id)">
+
+              Delete
+
+            </button>
+
+          </td>
+
+    </tr>
+
+    </tbody>
+
+
+    
+      
+
+
+
+    </table>
+
+   </div>
+
+</div>
